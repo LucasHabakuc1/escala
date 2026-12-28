@@ -158,7 +158,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);margin:0;fle
   <details class="res" id="res" hidden><summary id="resT">Turnos por pessoa</summary><ul id="pessoas"></ul></details>
 </div>
 <div id="foraCx" hidden>
-  <label>Qual turno?<input id="turnoLivre" maxlength="40" autocomplete="off" placeholder="Manhã, tarde, noite…"></label>
+  <label>Qual turno?<input id="turnoLivre" maxlength="40" autocomplete="off" placeholder="Dia todo"></label>
   <p id="erroFora" class="erro" role="alert"></p>
   <button class="pri" id="montar">Montar pedido</button>
   <p class="dica">As vagas livres não aparecem aqui: o responsável confere e confirma. Para ver a escala, entre na sua conta do Claude e abra este link de novo.</p>
@@ -252,7 +252,7 @@ dialog::backdrop{background:#0a122199}
 
 <dialog id="dlgRec" aria-labelledby="recT"><div class="form">
   <h2 id="recT">Receber pedidos</h2>
-  <label class="campo">Mensagens do WhatsApp<small>Serve o pedido feito nesta página ou uma resposta como “Maria Silva 05/01 manhã”.</small><textarea id="colado" rows="6" placeholder="Cole aqui…"></textarea></label>
+  <label class="campo">Mensagens do WhatsApp<small>Serve o pedido feito nesta página ou uma resposta como “Maria Silva 05/01 dia todo”.</small><textarea id="colado" rows="6" placeholder="Cole aqui…"></textarea></label>
   <div class="fim"><button id="conferir">Conferir</button><button id="limparRec">Limpar</button></div>
   <p id="recErro" class="erro" role="alert"></p>
   <div id="previa" hidden><p id="recResumo" role="status" style="font-weight:600"></p><div id="itens"></div></div>
@@ -295,7 +295,7 @@ dialog::backdrop{background:#0a122199}
 {
 const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 const SEM=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
-const PADRAO={titulo:"Escala",turnos:[{id:"t1",nome:"Manhã",vagas:2},{id:"t2",nome:"Tarde",vagas:2}],vagas:2,dias:[0,1,2,3,4,5,6],fone:"",removidos:{}};
+const PADRAO={titulo:"Escala",turnos:[{id:"t1",nome:"Dia todo",vagas:2}],vagas:2,dias:[0,1,2,3,4,5,6],fone:"",removidos:{}};
 const REMOVIDO="Turno removido",MAX_DIA=32;
 const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -945,7 +945,7 @@ function interpretarPedidos(texto,ctx){
     let doBloco=null,suja;
     if(b.modo){const l=b.modo==="antes"?regs.slice(0,i).reverse():regs.slice(i+1);doBloco=l.find(x=>x.b===b&&x.tipo==="T").turno}
     for(const p of r.pares){
-      const turno=p.turno||doBloco,e=(suja=sujos.has(b.grupo)||(b.nome&&sujos.has(chave(b.nome))))?"A mesma pessoa fala em sair, faltar ou trocar. Confira.":!b.nome?"Falta o nome completo.":b.duvida||(turno?"":"Falta o turno.");
+      const turno=p.turno||doBloco||(ctx.turnos.length===1?ctx.turnos[0].id:null),e=(suja=sujos.has(b.grupo)||(b.nome&&sujos.has(chave(b.nome))))?"A mesma pessoa fala em sair, faltar ou trocar. Confira.":!b.nome?"Falta o nome completo.":b.duvida||(turno?"":"Falta o turno.");
       const nome=b.nome&&arrumarNome(b.nome);
       itens.push(e?{orig,erro:e,pista:{nome:nome||b.sugere,mes:p.mes,d:p.d,turno},saida:!!suja}:{orig,nome,mes:p.mes,d:p.d,turno,anoEscrito:p.anoEscrito});
     }
