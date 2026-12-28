@@ -295,7 +295,7 @@ dialog::backdrop{background:#0a122199}
 {
 const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 const SEM=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
-const PADRAO={titulo:"Escala",turnos:[{id:"t1",nome:"Dia todo",vagas:2}],vagas:2,dias:[0,1,2,3,4,5,6],fone:"",removidos:{}};
+const PADRAO={titulo:"Escala",turnos:[{id:"t1",nome:"Dia todo",vagas:2}],vagas:2,dias:[1,2,3,4,5,6],fone:"",removidos:{}};
 const REMOVIDO="Turno removido",MAX_DIA=32;
 const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -440,7 +440,7 @@ function desenharCal(dias){
       b.onclick=()=>{marcas.has(id)?marcas.delete(id):marcas.add(id);$("erroFora").textContent="";desenhar()};
     }else if(x){b.style.setProperty("--p",(x.total&&!x.fechou?100*x.cheias/x.total:0)+"%");b.append(el("small",null,x.total&&!x.fechou?x.cheias+"/"+x.total:"–"));
       if(x.total&&!x.fechou&&x.cheias===x.total)b.classList.add("cheio");rot+=x.fechou?": não haverá escala":": "+x.cheias+" de "+x.total+" vagas preenchidas";b.onclick=()=>irPara(d)}
-    else{b.disabled=true;if(pronto){b.classList.add("fora");rot+=": fora da escala"}}
+    else{b.disabled=true;if(pronto){b.classList.add("fora");rot+=s===0?": folga":": fora da escala"}}
     if(passou(d))b.classList.add("passou");
     if(ehMesAtual()&&d===hoje.getDate())b.classList.add("hoje");
     b.setAttribute("aria-label",rot);b.title=f;g.append(b);
