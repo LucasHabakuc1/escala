@@ -3,9 +3,9 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // 1. Quem edita tudo: troque pelo e-mail da conta Google do responsável, em minúsculas.
-    //    Para mais de um: ['ana@exemplo.com', 'beto@exemplo.com']
-    function responsavel() {
+    // 1. Dono da escala: troque pelo e-mail da sua conta Google, em minúsculas.
+    //    O dono edita tudo e escolhe os outros responsáveis na própria página, em Ferramentas.
+    function dono() {
       return request.auth != null
         && request.auth.token.email_verified == true
         && request.auth.token.email in ['responsavel@exemplo.com'];
@@ -30,6 +30,14 @@ service cloud.firestore {
 
     // Daqui para baixo não precisa mexer. O que não está liberado fica fechado.
 
+    // O dono ou alguém da lista de responsáveis: edita a escala inteira.
+    function responsavel() {
+      return dono()
+        || (request.auth != null
+          && request.auth.token.email_verified == true
+          && exists(/databases/$(database)/documents/responsaveis/$(request.auth.token.email)));
+    }
+
     function daEquipe() {
       return request.auth != null
         && codigo().size() >= 16
@@ -45,9 +53,21 @@ service cloud.firestore {
         && request.resource.data.codigo == codigo();
     }
 
-    // A página lê este endereço só para saber se a conta é do responsável.
+    // A página lê estes endereços só para saber o que a conta pode fazer.
     match /acesso/responsavel {
       allow read: if responsavel();
+    }
+    match /acesso/dono {
+      allow read: if dono();
+    }
+
+    // Lista de responsáveis: um documento por e-mail. Só o dono vê e muda.
+    match /responsaveis/{email} {
+      allow read, delete: if dono();
+      allow create, update: if dono()
+        && email == email.lower()
+        && email.matches('[^@ ]+@[^@ ]+[.][^@ ]+')
+        && request.resource.data.keys().hasOnly(['em']);
     }
 
     match /config/geral {

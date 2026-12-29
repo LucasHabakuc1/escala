@@ -30,9 +30,9 @@ Para todos verem a mesma escala, ligue a página a um projeto seu no [Firebase](
 1. **Copie o projeto:** faça um fork deste repositório. No fork, em **Settings → Pages**, escolha a branch `main` e salve. O GitHub mostra o endereço do seu site.
 2. **Crie o projeto no Firebase** e, dentro dele, um banco **Cloud Firestore** em **modo de produção**. O local não pode ser trocado depois; para o Brasil, `southamerica-east1` fica em São Paulo.
 3. **Ligue o login:** em **Authentication → Sign-in method**, ative o **Google**. Em **Settings → Authorized domains**, adicione o domínio do seu site, por exemplo `seu-usuario.github.io`.
-4. **Publique as regras:** no `firestore.rules`, troque `responsavel@exemplo.com` pelo e-mail Google de quem vai editar. Cole o conteúdo na aba **Rules** do Firestore e publique.
+4. **Publique as regras:** no `firestore.rules`, troque `responsavel@exemplo.com` pelo seu e-mail Google: é a conta dona da escala. Cole o conteúdo na aba **Rules** do Firestore e publique.
 5. **Preencha o `config.js`:** nas configurações do projeto, registre um app da Web, copie o bloco `firebaseConfig` e ponha no lugar do `null`.
-6. Abra o site e toque em **Fazer login** com a conta do responsável. O botão **Ferramentas** aparece, e nele você configura turnos, vagas, dias e o WhatsApp.
+6. Abra o site e toque em **Fazer login** com a conta dona. O botão **Ferramentas** aparece, e nele você configura turnos, vagas, dias, o WhatsApp e os outros responsáveis.
 
 Os dados do `config.js` não são senha e podem ficar públicos. Quem protege a escala são as regras: não publique regras abertas "de teste".
 
@@ -40,9 +40,14 @@ Os dados do `config.js` não são senha e podem ficar públicos. Quem protege a 
 
 | | Vê a escala | Edita |
 |---|---|---|
+| Dono (conta que está nas regras), com login | sim | tudo, e escolhe os responsáveis |
 | Responsável, com login | sim | tudo |
 | Equipe, pelo link com código, sem login | sim | só os nomes que pôs no próprio aparelho |
 | Os outros | sim, com o endereço | não: monta um pedido e manda pelo WhatsApp |
+
+### Mais de um responsável
+
+O dono abre **Ferramentas → Responsáveis**, escreve o e-mail da conta Google da pessoa e toca em **Adicionar**. Ela abre a escala e faz login com essa conta. Não precisa mexer no Firebase.
 
 ### Link da equipe, sem login (opcional)
 
@@ -57,7 +62,8 @@ Quem tiver esse link vê os nomes e pode pôr outros, então mande só para a eq
 ### Se algo não funcionar
 
 - **Aparece "Modo local":** o `config.js` ainda está com `null` ou tem um erro de digitação.
-- **O login funciona, mas "Ferramentas" não aparece:** o e-mail da conta não é o que está nas regras publicadas.
+- **O login funciona, mas "Ferramentas" não aparece:** o e-mail da conta não é o que está nas regras publicadas nem na lista de responsáveis.
+- **"Responsáveis" não aparece em Ferramentas:** a conta não é a dona, ou as regras publicadas são de uma versão antiga. Publique o `firestore.rules` atual, com o seu e-mail e o seu código.
 - **"Falta autorizar o endereço":** faça o passo 3 para o domínio do seu site.
 - **"Este link não vale mais":** o código do endereço não é o que está nas regras publicadas.
 - **"A escala não carregou":** confira se o banco Firestore foi criado e se o `projectId` está certo.
