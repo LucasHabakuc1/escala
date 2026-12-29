@@ -1,0 +1,48 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Quem edita a escala: troque pelo e-mail da conta Google do responsável, em minúsculas.
+    //    Para mais de um: ['ana@exemplo.com', 'beto@exemplo.com']
+    function responsavel() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['responsavel@exemplo.com'];
+    }
+
+    // 2. Quem vê a escala. Com "true", qualquer pessoa que tenha o link vê os nomes, sem login.
+    //    Para limitar, troque o true abaixo por esta condição, com os e-mails da equipe:
+    //      request.auth != null && request.auth.token.email_verified == true
+    //        && request.auth.token.email in ['ana@exemplo.com', 'beto@exemplo.com']
+    function podeVer() {
+      return true;
+    }
+
+    // Daqui para baixo não precisa mexer. O que não está liberado fica fechado.
+
+    // A página lê este endereço só para saber se a conta é do responsável.
+    match /acesso/responsavel {
+      allow read: if responsavel();
+    }
+
+    match /config/geral {
+      allow read: if podeVer() || responsavel();
+      allow write: if responsavel();
+    }
+
+    match /meses/{mes} {
+      allow read: if podeVer() || responsavel();
+      allow write: if responsavel();
+
+      match /vagas/{vaga} {
+        allow read: if podeVer() || responsavel();
+        allow delete: if responsavel();
+        allow create, update: if responsavel()
+          && request.resource.data.nome is string
+          && request.resource.data.nome.size() > 0
+          && request.resource.data.nome.size() <= 80;
+      }
+    }
+  }
+}

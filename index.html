@@ -59,7 +59,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);margin:0;fle
   <div class="tit"><h1 id="titulo">Escala</h1><button id="hoje">Hoje</button></div>
   <div class="nav"><button id="ant" aria-label="Mês anterior">‹</button><h2 class="mes" id="mes"></h2><button id="prox" aria-label="Próximo mês">›</button></div>
   <p id="placar">Carregando a escala…</p>
-  <div class="acts"><button id="copiar">Copiar escala</button><button id="baixar" aria-label="Baixar planilha" hidden>Planilha</button><button id="abrirFerr" hidden>Ferramentas</button></div>
+  <div class="acts"><button id="copiar">Copiar escala</button><button id="baixar" aria-label="Baixar planilha" hidden>Planilha</button><button id="abrirFerr" hidden>Ferramentas</button><button id="conta" hidden>Fazer login</button></div>
 </div></header>
 
 <style>
@@ -291,6 +291,7 @@ dialog::backdrop{background:#0a122199}
 </form></dialog>
 <div id="toast"><span role="status"></span><span role="alert"></span><button hidden>Desfazer</button><button hidden>Fechar</button></div>
 
+<script src="config.js"></script>
 <script>
 {
 const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
@@ -307,6 +308,7 @@ const holder="h"+Math.random().toString(36).slice(2);
 
 let db=null,cfg=PADRAO,cfgBruta={},regs={},mesDoc={},ano,mes,unsub=[],unsubCfg=null,leuCfg=false,leuRegs=false,leuMes=false,pronto=false,carga="",timer;
 let grava=null;          // true grava, false só lê, null não se sabe: tenta e reage à recusa
+let nuvem=false,sessao=null,conta=null,vezConectar=0;   // Firebase de quem instalou (config.js) e a conta que fez login
 let fora=false,local=false,filtro="todos",diasFiltro=null,verPassados=false,irDepois=0,downloads=null;
 const pend=new Map(),nomesAntes=new Map();   // vagas sendo salvas (mês/vaga -> nome); nomes do mês anterior, para sugerir
 const marcas=new Set();                      // pedido: "AAAA-MM/DD_turno"; sem banco, o turno fica vazio
@@ -377,7 +379,7 @@ function aviso(qual,t,erro){
 function avisoBase(){
   aviso("base",fora?"Escreva seu nome, marque os dias, diga o turno e mande o pedido pelo WhatsApp para o responsável."
     :local?"Modo local: os nomes ficam salvos só neste navegador, neste aparelho."
-    :grava===false&&!mesDoc.fechado?"Para entrar na escala, toque nas vagas que você quer e mande o pedido ao responsável.":"");
+    :grava===false&&!mesDoc.fechado&&!/^(login|negado)$/.test(carga)?(conta?"Você entrou como "+conta.email+", que não edita esta escala. ":"")+"Para entrar na escala, toque nas vagas que você quer e mande o pedido ao responsável.":"");
   aviso("fechado",pronto&&mesDoc.fechado?MESES[mes]+" "+ano+" está fechado: não dá mais para "+(grava===false?"pedir vaga":"pôr nomes")+" neste mês."+(grava?" Para reabrir, use Ferramentas.":""):"");
 }
 let tToast;
@@ -390,10 +392,11 @@ function toast(t,{desfazer,erro}={}){
   bD.onclick=()=>{toast("");desfazer()};bF.onclick=()=>toast("");
   clearTimeout(tToast);if(t&&!erro)tToast=setTimeout(()=>toast(""),desfazer?10000:6000);
 }
-const semPermissao=e=>e?.code==="invalid_argument";
+const semPermissao=e=>e?.code==="invalid_argument"||e?.code==="permission-denied";   // Claude e Firebase
 function motivo(e){
   if(semPermissao(e)){grava=false;lembrou=true;avisoBase();desenhar();return"Você não tem permissão para mudar esta escala."}
   if(e?.code==="quota_exceeded")return"O espaço da escala acabou. Tire nomes de meses antigos.";
+  if(e?.code==="resource-exhausted")return"O limite diário do banco de dados acabou. Tente de novo amanhã.";
   if(e?.code==="lento")return"A conexão está lenta demais e nada foi salvo. Tente de novo.";
   return"O serviço não respondeu ou a internet caiu. Tente de novo.";
 }
@@ -417,13 +420,13 @@ function mostrarTodos(){filtro="todos";$("busca").value="";calcularFiltro()}
 function desenhar(){
   if(!fora)document.title=cfg.titulo;
   $("titulo").textContent=cfg.titulo;$("mes").textContent=MESES[mes]+" "+ano;
-  $("abrirFerr").hidden=!grava||fora;
+  $("abrirFerr").hidden=!grava||fora;$("conta").hidden=!sessao;$("conta").textContent=conta?"Sair da conta":"Fazer login";
   $("rotNome").textContent=fora||grava===false?"Seu nome completo":"Quem vai para a escala?";
   if(fora){desenharCal([]);desenharBarra();return}
   const dias=pronto?diasDoMes():[],soma=f=>dias.reduce((s,x)=>s+f(x),0),total=soma(x=>x.total),cheias=soma(x=>x.cheias);
   const abertas=soma(x=>ehMesAtual()&&passou(x.d)?0:x.total-x.cheias);
   $("placar").textContent=pronto?cheias+" de "+plural(total,"vaga preenchida","vagas preenchidas")+", "+abertas+" em aberto"+(ehMesAtual()?" de hoje em diante":"")
-    :carga==="erro"?"A escala não carregou.":"Carregando a escala…";
+    :carga==="erro"?"A escala não carregou.":carga==="login"?"Faça login para ver a escala.":carga==="negado"?"Esta conta não tem acesso à escala.":"Carregando a escala…";
   desenharCal(dias);desenharLista(dias);desenharPessoas(porPessoa(dias));desenharBarra();
 }
 function desenharCal(dias){
@@ -470,7 +473,9 @@ function recado(L,txt,botao,acao){
 function desenharLista(dias){
   const L=$("lista"),bp=$("passados");
   if(!pronto){bp.hidden=true;
-    return carga==="erro"?recado(L,"Não foi possível carregar a escala. Verifique a conexão.","Tentar de novo",conectar)
+    return carga==="login"?recado(L,"Esta escala só aparece para quem tem acesso.","Fazer login",entrarConta)
+      :carga==="negado"?recado(L,"A conta "+(conta?.email||"")+" não tem acesso a esta escala. Peça ao responsável.","Usar outra conta",entrarConta)
+      :carga==="erro"?recado(L,"Não foi possível carregar a escala. Verifique a conexão.","Tentar de novo",conectar)
       :carga==="demora"?recado(L,"A escala ainda não carregou. Verifique a conexão.","Tentar de novo",conectar):recado(L,"Carregando a escala…")}
   const antigos=new Map([...L.children].map(e=>[e.id,e])),eu=chave(nomeAtual()),b=chave($("busca").value),m=chaveMes(),fechado=!!mesDoc.fechado;
   const af=document.activeElement,foco=L.contains(af)&&af.dataset.k&&'[data-k="'+af.dataset.k+'"]',noX=foco&&af.classList.contains("x");
@@ -576,6 +581,11 @@ async function mexer(m,k,nome,esperado=""){
   const soltar=()=>soltando.set(id,ref.acquire({holder,ttlMs:1000}).then(()=>{},()=>{}));
   try{
     return await esperar((async()=>{
+      if(ref.mudar)return ref.mudar(x=>{        // banco com transação: confere e muda de uma vez, sem reserva
+        const atual=x?.nome||"";
+        if(atual!==esperado)return[nome&&atual&&chave(atual)===chave(nome)?"mesma":"ocupada"];
+        return["ok",nome?{...x,nome,em:new Date().toISOString()}:null];
+      });
       for(let voltas=0,esperas=0;voltas<3;){
         await soltando.get(id);
         const ini=Date.now(),a=await ref.acquire({holder,ttlMs:30000}),s=await ref.get(),x=s.exists?s.data():null,atual=x?.nome||"";
@@ -1158,10 +1168,14 @@ async function mudarFechado(){
 /* ---------- dados ---------- */
 /* liga a página ao banco; serve também para o botão Tentar de novo */
 async function conectar(){
-  carga="";clearTimeout(timer);timer=setTimeout(()=>{if(!pronto&&!fora&&!carga){carga="demora";desenhar()}},10000);desenhar();
+  const vez=++vezConectar;carga="";clearTimeout(timer);timer=setTimeout(()=>{if(!pronto&&!fora&&!carga){carga="demora";desenhar()}},10000);desenhar();
   try{
     if(!db&&local)db=bancoLocal();
-    else if(!db){
+    else if(nuvem){
+      const b=db||await bancoFirebase(window.ESCALA_FIREBASE),pode=await podeEditar(b);
+      if(vez!==vezConectar)return;            // a conta mudou enquanto conferia
+      db=b;grava=pode;if(!grava)lembrarMarcas();
+    }else if(!db){
       window.claude.use("downloads").then(x=>{downloads=x;$("baixar").hidden=!x},()=>{});
       const [banco,u]=await Promise.all([window.claude.use("db"),window.claude.use("user").catch(()=>null)]);
       if(!banco)return semBanco();
@@ -1176,9 +1190,9 @@ async function conectar(){
       chegou();
     },falhouCarga);
     assinar();
-  }catch(e){falhouCarga()}
+  }catch(e){if(vez===vezConectar)falhouCarga(e)}
 }
-function falhouCarga(){clearTimeout(timer);carga="erro";pronto=false;desenhar()}
+function falhouCarga(e){clearTimeout(timer);carga=nuvem&&semPermissao(e)?(conta?"negado":"login"):"erro";pronto=false;avisoBase();desenhar()}
 function semBanco(){clearTimeout(timer);fora=true;lembrarMarcas();document.body.classList.add("semconta");$("foraCx").hidden=false;$("legenda").textContent="Toque nos dias que você quer pedir";avisoBase();medir();desenhar()}
 /* só desenha a escala quando configuração, nomes e dados do mês chegaram: antes disso não há vaga livre nem zero para mostrar */
 function chegou(){
@@ -1190,7 +1204,7 @@ function assinar(){
   unsub.forEach(f=>f());unsub=[];regs={};mesDoc={};pronto=leuRegs=leuMes=false;diasFiltro=null;verPassados=false;aviso("limite","");avisoBase();
   if(!db){desenhar();return}
   const m=chaveMes();
-  if(carga!=="erro")carga="";
+  if(carga==="demora")carga="";
   clearTimeout(timer);timer=setTimeout(()=>{if(!pronto){carga="demora";desenhar()}},10000);
   desenhar();
   unsub.push(colecao(m).limit(1000).onSnapshot(q=>{
@@ -1226,6 +1240,39 @@ function bancoLocal(){
   const collection=c=>{const le=()=>({docs:Object.entries(ler()).filter(([p])=>p.startsWith(c+"/")).map(([p,x])=>snap(p.slice(c.length+1),x)),metadata:meta});const q={get:async()=>le(),onSnapshot:ouvir(le),limit:()=>q,doc:id=>doc(c+"/"+id)};return q};
   return{doc,collection};
 }
+
+/* o Firebase de quem instalou, com a mesma interface. mudar() lê e grava a vaga numa transação: de duas pessoas ao mesmo tempo, só uma fica com ela */
+const SDK="https://www.gstatic.com/firebasejs/13.5.1/firebase-";
+async function bancoFirebase(conf){
+  if(!conf.projectId||!conf.apiKey){aviso("config","O arquivo config.js está incompleto. Copie de novo o bloco firebaseConfig do seu projeto.",true);throw new Error("config")}
+  const [A,F,U]=await Promise.all(["app","firestore","auth"].map(n=>import(SDK+n+".js")));
+  const app=A.getApps()[0]||A.initializeApp(conf),fs=F.getFirestore(app),auth=U.getAuth(app);
+  const snap=s=>({id:s.id,exists:s.exists(),data:()=>s.data(),metadata:s.metadata}),lote=q=>({docs:q.docs.map(snap),metadata:q.metadata});
+  // sem includeMetadataChanges, a página não saberia quando a resposta deixa de ser a guardada e passa a ser a do servidor
+  const ouvir=(r,f)=>(ok,ruim)=>F.onSnapshot(r,{includeMetadataChanges:true},s=>ok(f(s)),ruim);
+  const doc=p=>{const r=F.doc(fs,p);return{get:async()=>snap(await F.getDocFromServer(r)),set:x=>F.setDoc(r,x),update:x=>F.updateDoc(r,x),delete:()=>F.deleteDoc(r),onSnapshot:ouvir(r,snap),
+    mudar:f=>F.runTransaction(fs,async t=>{const s=await t.get(r),[fim,novo]=f(s.exists()?s.data():null);if(novo)t.set(r,novo);else if(novo===null)t.delete(r);return fim})}};
+  const lista=(c,r)=>({get:async()=>lote(await F.getDocsFromServer(r)),onSnapshot:ouvir(r,lote),limit:n=>lista(c,F.query(r,F.limit(n))),doc:id=>doc(c+"/"+id)});
+  await auth.authStateReady();
+  if(!sessao){
+    conta=auth.currentUser;
+    sessao={entrar:()=>{const g=new U.GoogleAuthProvider();g.setCustomParameters({prompt:"select_account"});return U.signInWithPopup(auth,g)},sair:()=>U.signOut(auth)};
+    U.onAuthStateChanged(auth,u=>{if(u?.uid===conta?.uid)return;conta=u;grava=false;nomesAntes.clear();toast("");conectar()});
+  }
+  return{doc,collection:c=>lista(c,F.collection(fs,c))};
+}
+/* quem edita está em firestore.rules: só o responsável consegue ler este endereço, exista ou não o documento */
+const podeEditar=b=>conta?b.doc("acesso/responsavel").get().then(()=>true,e=>semPermissao(e)?false:null):false;
+async function entrarConta(){
+  try{await sessao.entrar()}catch(e){
+    const c=e?.code||"";if(/popup-closed|cancelled-popup/.test(c))return;
+    toast(c==="auth/popup-blocked"?"O navegador bloqueou a janela de login. Libere os pop-ups desta página e tente de novo."
+      :c==="auth/unauthorized-domain"?"Falta autorizar o endereço "+location.hostname+" no Firebase, em Authentication, Settings, Authorized domains."
+      :c==="auth/operation-not-allowed"||c==="auth/configuration-not-found"?"Falta ligar o login com Google no Firebase, em Authentication, Sign-in method."
+      :"Não foi possível fazer login. Verifique a conexão e tente de novo.",{erro:true});
+  }
+}
+$("conta").onclick=()=>conta?sessao.sair():entrarConta();
 
 /* ---------- configuração ---------- */
 function linhaTurno(t){
@@ -1419,8 +1466,9 @@ function iniciar(est){
   $("nome").value=est?.nome??guardar.ler("escala-nome")??"";
   $("res").open=matchMedia("(min-width:900px)").matches;
   window.claude?.hot?.snapshot?.(()=>({ano,mes,nome:$("nome").value,repetir:$("repetir").checked,marcas:[...marcas],colado:$("colado").value,turnoLivre:$("turnoLivre").value,recebendo:$("dlgRec").open}));
-  local=!window.claude?.use;
-  if(local){$("baixar").hidden=false;grava=true}
+  nuvem=!window.claude?.use&&!!window.ESCALA_FIREBASE;local=!window.claude?.use&&!nuvem;
+  if(local||nuvem)$("baixar").hidden=false;
+  if(local)grava=true;
   conectar();
 }
 if(window.claude?.hot?.ready)window.claude.hot.ready(iniciar);else iniciar(window.claude?.hot?.data);
