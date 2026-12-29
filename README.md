@@ -40,16 +40,26 @@ Os dados do `config.js` não são senha e podem ficar públicos. Quem protege a 
 
 | | Vê a escala | Edita |
 |---|---|---|
-| Responsável, com login | sim | sim |
-| Os outros | sim, com o link | não: monta um pedido e manda pelo WhatsApp |
+| Responsável, com login | sim | tudo |
+| Equipe, pelo link com código, sem login | sim | só os nomes que pôs no próprio aparelho |
+| Os outros | sim, com o endereço | não: monta um pedido e manda pelo WhatsApp |
 
-**Atenção:** por padrão, qualquer pessoa que tenha o link vê os nomes e o WhatsApp do responsável, se ele for preenchido. Para limitar a uma lista de e-mails, mude a função `podeVer` no `firestore.rules`; a página passa a pedir login.
+### Link da equipe, sem login (opcional)
+
+1. Em **Authentication → Sign-in method**, ative também o login **Anônimo**. A pessoa não vê nada: ele só identifica o aparelho.
+2. No `firestore.rules`, invente um código de 16 a 64 letras e números e ponha na função `codigo`. Para a escala abrir só com esse link, troque o `true` de `podeVer` por `false`. Publique as regras no console, mas não envie o código para um repositório público.
+3. Mande para a equipe o endereço do site com o código no fim: `https://seu-usuario.github.io/escala/#k=SEU-CODIGO`
+
+Quem tiver esse link vê os nomes e pode pôr outros, então mande só para a equipe. Se ele vazar, troque o código e publique de novo: o link antigo para na hora, e a escala continua como está. Quem limpar o navegador ou trocar de aparelho não consegue mais tirar o próprio nome; o responsável tira.
+
+**Atenção:** por padrão, qualquer pessoa que tenha o endereço vê os nomes e o WhatsApp do responsável, se ele for preenchido. Para limitar a uma lista de e-mails, mude a função `podeVer` no `firestore.rules`; a página passa a pedir login.
 
 ### Se algo não funcionar
 
 - **Aparece "Modo local":** o `config.js` ainda está com `null` ou tem um erro de digitação.
 - **O login funciona, mas "Ferramentas" não aparece:** o e-mail da conta não é o que está nas regras publicadas.
 - **"Falta autorizar o endereço":** faça o passo 3 para o domínio do seu site.
+- **"Este link não vale mais":** o código do endereço não é o que está nas regras publicadas.
 - **"A escala não carregou":** confira se o banco Firestore foi criado e se o `projectId` está certo.
 
 ## Arquivos

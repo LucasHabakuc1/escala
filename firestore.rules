@@ -3,7 +3,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // 1. Quem edita a escala: troque pelo e-mail da conta Google do responsável, em minúsculas.
+    // 1. Quem edita tudo: troque pelo e-mail da conta Google do responsável, em minúsculas.
     //    Para mais de um: ['ana@exemplo.com', 'beto@exemplo.com']
     function responsavel() {
       return request.auth != null
@@ -11,15 +11,39 @@ service cloud.firestore {
         && request.auth.token.email in ['responsavel@exemplo.com'];
     }
 
-    // 2. Quem vê a escala. Com "true", qualquer pessoa que tenha o link vê os nomes, sem login.
-    //    Para limitar, troque o true abaixo por esta condição, com os e-mails da equipe:
+    // 2. Quem vê a escala. Com "true", qualquer pessoa que tenha o endereço vê os nomes, sem login.
+    //    Para fechar, troque o true abaixo por false (só pelo link da equipe, item 3)
+    //    ou por esta condição, com os e-mails de quem pode ver:
     //      request.auth != null && request.auth.token.email_verified == true
     //        && request.auth.token.email in ['ana@exemplo.com', 'beto@exemplo.com']
     function podeVer() {
       return true;
     }
 
+    // 3. Link da equipe, sem login: quem abre o site com #k=CÓDIGO no fim do endereço vê a escala
+    //    e põe o próprio nome. Invente um código de 16 a 64 letras e números, sem espaços.
+    //    Vazio, o link da equipe fica desligado. Trocar o código derruba o link antigo na hora.
+    //    Não guarde o código em repositório público.
+    function codigo() {
+      return '';
+    }
+
     // Daqui para baixo não precisa mexer. O que não está liberado fica fechado.
+
+    function daEquipe() {
+      return request.auth != null
+        && codigo().size() >= 16
+        && get(/databases/$(database)/documents/membros/$(request.auth.uid)).data.codigo == codigo();
+    }
+
+    // Cada aparelho mostra aqui que conhece o código. Ninguém lê.
+    match /membros/{uid} {
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && codigo().size() >= 16
+        && request.resource.data.keys().hasOnly(['codigo'])
+        && request.resource.data.codigo == codigo();
+    }
 
     // A página lê este endereço só para saber se a conta é do responsável.
     match /acesso/responsavel {
@@ -27,21 +51,42 @@ service cloud.firestore {
     }
 
     match /config/geral {
-      allow read: if podeVer() || responsavel();
+      allow read: if podeVer() || responsavel() || daEquipe();
       allow write: if responsavel();
     }
 
     match /meses/{mes} {
-      allow read: if podeVer() || responsavel();
+      allow read: if podeVer() || responsavel() || daEquipe();
       allow write: if responsavel();
 
       match /vagas/{vaga} {
-        allow read: if podeVer() || responsavel();
-        allow delete: if responsavel();
-        allow create, update: if responsavel()
-          && request.resource.data.nome is string
-          && request.resource.data.nome.size() > 0
-          && request.resource.data.nome.size() <= 80;
+        function nomeCerto() {
+          return request.resource.data.nome is string
+            && request.resource.data.nome.size() > 0
+            && request.resource.data.nome.size() <= 80;
+        }
+        function mesAberto() {
+          return !exists(/databases/$(database)/documents/meses/$(mes))
+            || get(/databases/$(database)/documents/meses/$(mes)).data.get('fechado', false) != true;
+        }
+        // Pela equipe, o nome fica marcado com o aparelho que o pôs, e só ele troca ou tira.
+        function nomeDaEquipe() {
+          return nomeCerto()
+            && mes.matches('20[0-9][0-9]-[01][0-9]')
+            && vaga.matches('[0-3][0-9]_[a-z0-9]{1,24}_[0-9]{1,2}')
+            && request.resource.data.keys().hasOnly(['nome', 'em', 'dono'])
+            && request.resource.data.em is string
+            && request.resource.data.em.size() <= 30
+            && request.resource.data.dono == request.auth.uid;
+        }
+
+        allow read: if podeVer() || responsavel() || daEquipe();
+        allow create: if (responsavel() && nomeCerto())
+          || (daEquipe() && nomeDaEquipe() && mesAberto());
+        allow update: if (responsavel() && nomeCerto())
+          || (daEquipe() && resource.data.dono == request.auth.uid && nomeDaEquipe() && mesAberto());
+        allow delete: if responsavel()
+          || (daEquipe() && resource.data.dono == request.auth.uid && mesAberto());
       }
     }
   }
