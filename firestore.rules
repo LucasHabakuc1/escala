@@ -113,10 +113,10 @@ service cloud.firestore {
         function serve(ts, i) {
           return ts.size() > i
             && ts[i].id == vaga.split('_')[1]
-            && int(vaga.split('_')[2]) < ts[i].get('vagas', geral().get('vagas', 2));
+            && int(vaga.split('_')[2]) < ts[i].get('vagas', geral().get('vagas', 5));
         }
         function vagaExiste() {
-          let ts = geral().get('turnos', [{'id': 't1', 'vagas': 2}]);
+          let ts = geral().get('turnos', [{'id': 't1', 'vagas': 5}]);
           return serve(ts, 0) || serve(ts, 1) || serve(ts, 2) || serve(ts, 3)
             || serve(ts, 4) || serve(ts, 5) || serve(ts, 6) || serve(ts, 7)
             || serve(ts, 8) || serve(ts, 9) || serve(ts, 10) || serve(ts, 11);

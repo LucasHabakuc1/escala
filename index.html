@@ -362,7 +362,7 @@ dialog,#toast{transition:opacity .18s ease-out,translate .18s ease-out}
 {
 const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 const SEM=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
-const PADRAO={titulo:"Escala",turnos:[{id:"t1",nome:"Dia todo",vagas:2}],vagas:2,dias:[1,2,3,4,5,6],fone:"",removidos:{}};
+const PADRAO={titulo:"Escala",turnos:[{id:"t1",nome:"Dia todo",vagas:5}],vagas:5,dias:[1,2,3,4,5,6],fone:"",removidos:{}};
 const REMOVIDO="Turno removido",MAX_DIA=32;
 const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -1386,7 +1386,7 @@ function assinar(){
 const soFone=v=>String(v||"").replace(/\D/g,"").replace(/^0+/,"").slice(0,13);   // "061 9..." vira "619..."
 const inteiro=(v,p)=>Math.min(12,Math.max(1,parseInt(v)||p));
 function limpar(c){
-  const geral=inteiro(c.vagas,2);
+  const geral=inteiro(c.vagas,5);
   const t=Array.isArray(c.turnos)?c.turnos.filter(x=>x&&/^[a-z0-9]+$/.test(x.id)&&x.nome).map(x=>({id:x.id,nome:String(x.nome).slice(0,40),vagas:inteiro(x.vagas,geral)})):[];
   return{titulo:String(c.titulo||PADRAO.titulo).slice(0,60),turnos:t.length?t:PADRAO.turnos,vagas:geral,dias:Array.isArray(c.dias)?c.dias.filter(n=>n>=0&&n<7):PADRAO.dias,fone:soFone(c.fone),removidos:c.removidos&&typeof c.removidos==="object"?c.removidos:{}};
 }
