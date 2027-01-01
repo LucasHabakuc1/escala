@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Escala mensal de turnos em forma de calendário de parede. A pessoa escreve o nome uma vez e toca nas vagas livres, marca vários dias de uma vez no calendário ou repete toda semana. O calendário destaca os dias dela. Quem não pode gravar monta um pedido para mandar ao responsável pelo WhatsApp. Mostra as vagas em aberto, filtra por dia com vaga, meus dias ou nome, e soma os turnos de cada um. O responsável recebe pedidos colados do WhatsApp, completa os que não foram entendidos, troca nomes, põe observação no dia ou avisa que não haverá escala, fecha o mês, ajusta turnos, vagas e dias, copia a semana ou o mês. Mostra o mês inteiro ou uma semana só, e baixa o período escolhido em Excel ou PDF.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script>/* modo escolhido pela pessoa, antes de desenhar, para a tela não piscar */try{const t=localStorage.getItem("escala-tema");if(/^(light|dark)$/.test(t))document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* folhinha de parede: faixa azul com o mês, papel branco, domingo e feriado em vermelho; o azul enche o dia conforme as vagas são ocupadas */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10151f);--ink:light-dark(#14203a,#e9edf5);--mut:light-dark(#4f5d77,#a5b1c6);--line:light-dark(#d5dce8,#2d3850);--band:light-dark(#17408f,#142f69);--acc:light-dark(#1d55b8,#8db4ff);--on:light-dark(#fff,#0d1730);--fill:light-dark(#d9e6fb,#22386a);--soft:light-dark(#f3f6fb,#182030);--red:light-dark(#b8241c,#ff968c)}
@@ -46,14 +47,16 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);margin:0;fle
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-esq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-dir" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V5a1 1 0 0 1 1-1h10v1"/></symbol><symbol id="i-planilha" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 10v10"/></symbol><symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol><symbol id="i-folha" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></symbol><symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol><symbol id="i-pessoa" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol><symbol id="i-pessoas" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 13.6a6.5 6.5 0 0 1 3.5 5.4"/></symbol><symbol id="i-agenda" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol><symbol id="i-marcar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-5"/></symbol><symbol id="i-caixa" viewBox="0 0 24 24"><path d="M4 13l2.5-8h11L20 13v6H4zM4 13h5l1 2.5h4l1-2.5h5"/></symbol><symbol id="i-recado" viewBox="0 0 24 24"><path d="M5 4h14v12H10l-5 4z"/><path d="M9 8.5h6M9 12h4"/></symbol><symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-esq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-dir" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V5a1 1 0 0 1 1-1h10v1"/></symbol><symbol id="i-planilha" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 10v10"/></symbol><symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol><symbol id="i-folha" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></symbol><symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol><symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></symbol><symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol><symbol id="i-pessoa" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol><symbol id="i-pessoas" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 13.6a6.5 6.5 0 0 1 3.5 5.4"/></symbol><symbol id="i-agenda" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol><symbol id="i-marcar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-5"/></symbol><symbol id="i-caixa" viewBox="0 0 24 24"><path d="M4 13l2.5-8h11L20 13v6H4zM4 13h5l1 2.5h4l1-2.5h5"/></symbol><symbol id="i-recado" viewBox="0 0 24 24"><path d="M5 4h14v12H10l-5 4z"/><path d="M9 8.5h6M9 12h4"/></symbol><symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol></svg>
 <button class="pula" id="pula">Ir para a lista de dias</button>
 <style>
 .topo{background:var(--band);color:#fff;padding:12px 0 16px}
 .topo .wrap{display:grid;gap:8px}
 .topo h1{font-size:1.25rem;font-weight:600;overflow-wrap:anywhere}
 .tit{display:flex;align-items:center;justify-content:space-between;gap:12px}
-#conta{flex:none;margin-right:-10px;padding-inline:8px;border-color:transparent}
+.tit h1{flex:1}
+#tema{flex:none;width:44px;padding:0;margin:-8px -10px -8px 0;border-color:transparent}
+#conta{flex:none;margin-block:-8px;padding-inline:8px;border-color:transparent}
 .nav{display:flex;align-items:center;gap:4px;margin-left:-12px}
 .mes{font-size:clamp(1.75rem,8.5vw,3.4rem);text-wrap:balance}
 #hoje{margin-left:auto}
@@ -71,7 +74,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);margin:0;fle
 #aviso p{padding:12px 0;border-bottom:1px solid var(--line)}
 </style>
 <header class="topo"><div class="wrap">
-  <div class="tit"><h1 id="titulo">Escala</h1><button id="conta" class="ci" hidden><svg class="ic" aria-hidden="true"><use href="#i-pessoa"/></svg><span>Fazer login</span></button></div>
+  <div class="tit"><h1 id="titulo">Escala</h1><button id="conta" class="ci" hidden><svg class="ic" aria-hidden="true"><use href="#i-pessoa"/></svg><span>Fazer login</span></button><button id="tema" class="ci" aria-label="Mudar para o modo escuro"><svg class="ic" aria-hidden="true"><use href="#i-lua"/></svg></button></div>
   <div class="nav"><button id="ant" class="seta ci" aria-label="Mês anterior"><svg class="ic" aria-hidden="true"><use href="#i-esq"/></svg></button><h2 class="mes" id="mes"></h2><button id="prox" class="seta ci" aria-label="Próximo mês"><svg class="ic" aria-hidden="true"><use href="#i-dir"/></svg></button><button id="hoje">Hoje</button></div>
   <div id="placar"><div class="enche" id="enche" aria-hidden="true" hidden><i id="encheB"></i></div><p id="placarT">Carregando a escala…</p></div>
   <div class="acts"><button id="copiar" class="ci" aria-label="Copiar escala"><svg class="ic" aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar</span></button><button id="baixar" class="ci" aria-label="Baixar escala" hidden><svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg><span>Baixar</span></button><button id="abrirFerr" class="ci" hidden><svg class="ic" aria-hidden="true"><use href="#i-ajustes"/></svg><span>Ferramentas</span></button></div>
@@ -1755,6 +1758,19 @@ addEventListener("hashchange",()=>{
 $("nome").oninput=()=>{guardar.por("escala-nome",$("nome").value);erroNome("");limparVarios();if(filtro==="meus")calcularFiltro();desenhar()};
 $("repetir").onchange=()=>desenhar();
 $("semana").onchange=()=>{const v=$("semana").value;semanaSel=v===$("semana").options[0].value?null:v.split("-").map(Number);desenhar()};
+/* claro ou escuro: segue o aparelho até a pessoa escolher; escolher o mesmo do aparelho volta a segui-lo */
+const noEscuro=matchMedia("(prefers-color-scheme:dark)"),escuro=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":noEscuro.matches};
+function desenharTema(){
+  const e=escuro(),r="Mudar para o modo "+(e?"claro":"escuro"),b=$("tema");
+  b.replaceChildren(ic(e?"sol":"lua"));b.setAttribute("aria-label",r);b.title=r;
+}
+$("tema").onclick=()=>{
+  const novo=escuro()?"light":"dark",igual=(novo==="dark")===noEscuro.matches;
+  // dentro do Claude a página já pode vir com um modo marcado: aí a escolha fica sempre explícita
+  if(igual&&!window.claude)delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=novo;
+  guardar.por("escala-tema",igual&&!window.claude?"":novo);desenharTema();
+};
+noEscuro.addEventListener("change",desenharTema);desenharTema();
 $("pula").onclick=()=>{$("lista").scrollIntoView({block:"start"});$("lista").focus({preventScroll:true})};
 $("busca").oninput=()=>{calcularFiltro();desenhar()};
 $("passados").onclick=()=>{verPassados=!verPassados;desenhar()};

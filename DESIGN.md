@@ -117,7 +117,7 @@ Cor nova só entra com os dois valores, claro e escuro, e com o contraste medido
 
 ## 7. Components
 
-- **Botões:** um principal (`button-primary`) por tela ou janela; os outros são `button`. Ícone só com texto ao lado. Exceções: ‹ › do mês e × da vaga, que têm nome para leitor de tela.
+- **Botões:** um principal (`button-primary`) por tela ou janela; os outros são `button`. Ícone só com texto ao lado. Exceções: ‹ › do mês, × da vaga e sol ou lua do modo de cor, que têm nome para leitor de tela.
 - **Vaga:** três estados que não se confundem: livre (tracejada, "+ Entrar"), ocupada (`fill`) e sua (`acc`).
 - **Dia do calendário:** número, contagem "1/2" e o azul subindo. Seu dia ganha borda e selo ✓. Hoje ganha contorno. Dia que passou usa `soft`. A semana escolhida ganha uma linha `acc` embaixo dos dias.
 - **Barra de ação:** presa embaixo, só enquanto há algo marcado. Mostra a quantidade no botão: "Entrar em 3 dias".
