@@ -92,7 +92,7 @@ service cloud.firestore {
         // Pela equipe, o nome fica marcado com o aparelho que o pôs, e só ele troca ou tira.
         function nomeDaEquipe() {
           return nomeCerto()
-            && mes.matches('20[0-9][0-9]-[01][0-9]')
+            && mes.matches('20[0-9][0-9]-(0[1-9]|1[0-2])')
             && vaga.matches('[0-3][0-9]_[a-z0-9]{1,24}_[0-9]{1,2}')
             && request.resource.data.keys().hasOnly(['nome', 'em', 'dono'])
             && request.resource.data.em is string
@@ -100,9 +100,37 @@ service cloud.firestore {
             && request.resource.data.dono == request.auth.uid;
         }
 
+        // A equipe só ocupa vaga que existe: turno e número da vaga da configuração, dia da semana
+        // que entra na escala, dia que não foi cancelado e que ainda não passou.
+        function geral() {
+          return exists(/databases/$(database)/documents/config/geral)
+            ? get(/databases/$(database)/documents/config/geral).data : {};
+        }
+        function data() {
+          return timestamp.date(int(mes[0:4]), int(mes[5:7]), int(vaga[0:2]));
+        }
+        // As regras não têm repetição: confere os turnos um por um, até 12.
+        function serve(ts, i) {
+          return ts.size() > i
+            && ts[i].id == vaga.split('_')[1]
+            && int(vaga.split('_')[2]) < ts[i].get('vagas', geral().get('vagas', 2));
+        }
+        function vagaExiste() {
+          let ts = geral().get('turnos', [{'id': 't1', 'vagas': 2}]);
+          return serve(ts, 0) || serve(ts, 1) || serve(ts, 2) || serve(ts, 3)
+            || serve(ts, 4) || serve(ts, 5) || serve(ts, 6) || serve(ts, 7)
+            || serve(ts, 8) || serve(ts, 9) || serve(ts, 10) || serve(ts, 11);
+        }
+        function diaValido() {
+          return data() + duration.value(36, 'h') > request.time
+            && (data().dayOfWeek() % 7) in geral().get('dias', [1, 2, 3, 4, 5, 6])
+            && (!exists(/databases/$(database)/documents/meses/$(mes))
+              || get(/databases/$(database)/documents/meses/$(mes)).data.get('semEscala', {}).get(vaga[0:2], false) != true);
+        }
+
         allow read: if podeVer() || responsavel() || daEquipe();
         allow create: if (responsavel() && nomeCerto())
-          || (daEquipe() && nomeDaEquipe() && mesAberto());
+          || (daEquipe() && nomeDaEquipe() && mesAberto() && vagaExiste() && diaValido());
         allow update: if (responsavel() && nomeCerto())
           || (daEquipe() && resource.data.dono == request.auth.uid && nomeDaEquipe() && mesAberto());
         allow delete: if responsavel()

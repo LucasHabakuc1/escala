@@ -1,8 +1,8 @@
 # Escala
 
-Escala mensal de turnos em forma de calendário de parede. Cada pessoa escreve o nome uma vez e toca nas vagas livres, e pode repetir o mesmo turno toda semana.
+Escala mensal de turnos em forma de calendário de parede. Cada pessoa escreve o nome uma vez e toca nas vagas livres, e pode repetir o mesmo turno toda semana ou marcar vários dias de uma vez.
 
-- Calendário que vai enchendo de azul conforme as vagas são ocupadas, com domingos e feriados nacionais em vermelho
+- Calendário que vai enchendo de azul conforme as vagas são ocupadas, com domingos e feriados nacionais em vermelho e os seus dias marcados com ✓
 - Filtros por dias com vaga, "meus dias" ou nome, e total de turnos por pessoa
 - Quem não pode gravar monta um pedido e manda para o responsável pelo WhatsApp
 - O responsável cola as mensagens do WhatsApp, confere e aplica os pedidos de uma vez, completando à mão o que não foi entendido
@@ -57,6 +57,8 @@ O dono abre **Ferramentas → Responsáveis**, escreve o e-mail da conta Google 
 
 Quem tiver esse link vê os nomes e pode pôr outros, então mande só para a equipe. Se ele vazar, troque o código e publique de novo: o link antigo para na hora, e a escala continua como está. Quem limpar o navegador ou trocar de aparelho não consegue mais tirar o próprio nome; o responsável tira.
 
+Pelo link, só dá para ocupar vaga que existe: turno e vaga da configuração, dia da semana que entra na escala, dia que não foi cancelado e que ainda não passou. Essa conferência vale para até 12 turnos.
+
 **Atenção:** por padrão, qualquer pessoa que tenha o endereço vê os nomes e o WhatsApp do responsável, se ele for preenchido. Para limitar a uma lista de e-mails, mude a função `podeVer` no `firestore.rules`; a página passa a pedir login.
 
 ### Se algo não funcionar
@@ -73,6 +75,7 @@ Quem tiver esse link vê os nomes e pode pôr outros, então mande só para a eq
 - `index.html`: o sistema inteiro
 - `config.js`: qual Firebase usar
 - `firestore.rules`: quem vê e quem edita
+- `DESIGN.md`: cores, letras, espaços e regras do visual, para manter tudo coerente
 
 ## Licença
 
