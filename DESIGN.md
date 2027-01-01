@@ -119,7 +119,7 @@ Cor nova só entra com os dois valores, claro e escuro, e com o contraste medido
 
 - **Botões:** um principal (`button-primary`) por tela ou janela; os outros são `button`. Ícone só com texto ao lado. Exceções: ‹ › do mês e × da vaga, que têm nome para leitor de tela.
 - **Vaga:** três estados que não se confundem: livre (tracejada, "+ Entrar"), ocupada (`fill`) e sua (`acc`).
-- **Dia do calendário:** número, contagem "1/2" e o azul subindo. Seu dia ganha borda e selo ✓. Hoje ganha contorno. Dia que passou usa `soft`.
+- **Dia do calendário:** número, contagem "1/2" e o azul subindo. Seu dia ganha borda e selo ✓. Hoje ganha contorno. Dia que passou usa `soft`. A semana escolhida ganha uma linha `acc` embaixo dos dias.
 - **Barra de ação:** presa embaixo, só enquanto há algo marcado. Mostra a quantidade no botão: "Entrar em 3 dias".
 - **Campos:** rótulo sempre visível; erro logo abaixo, dizendo o que fazer.
 - **Janelas:** centralizadas no PC, presas embaixo no celular. Sempre com botão Fechar ou Cancelar.
@@ -171,4 +171,4 @@ Quem usa a Escala em outra empresa pode trocar `band`, `acc` e `fill` juntos, ma
 - **Borda fina é discreta:** `line` tem contraste de 1,4 no claro e 1,6 no escuro. Serve para dividir, não para identificar um campo; por isso os campos usam `mut`.
 - **Compensações:** recuos de 1, 2, 3, 10 e 11 px existem só para descontar a espessura da borda e não fazem parte da escala.
 
-Não cobertos: impressão direto do navegador (a impressão usa o quadro da planilha) e logotipo.
+Não cobertos: impressão direto do navegador (a impressão usa o PDF ou o quadro da planilha) e logotipo.

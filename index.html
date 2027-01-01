@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Escala</title>
-<meta name="claude:search" content="Escala mensal de turnos em forma de calendário de parede. A pessoa escreve o nome uma vez e toca nas vagas livres, marca vários dias de uma vez no calendário ou repete toda semana. O calendário destaca os dias dela. Quem não pode gravar monta um pedido para mandar ao responsável pelo WhatsApp. Mostra as vagas em aberto, filtra por dia com vaga, meus dias ou nome, e soma os turnos de cada um. O responsável recebe pedidos colados do WhatsApp, completa os que não foram entendidos, troca nomes, põe observação no dia ou avisa que não haverá escala, fecha o mês, ajusta turnos, vagas e dias, copia a semana ou o mês e baixa a planilha.">
+<meta name="claude:search" content="Escala mensal de turnos em forma de calendário de parede. A pessoa escreve o nome uma vez e toca nas vagas livres, marca vários dias de uma vez no calendário ou repete toda semana. O calendário destaca os dias dela. Quem não pode gravar monta um pedido para mandar ao responsável pelo WhatsApp. Mostra as vagas em aberto, filtra por dia com vaga, meus dias ou nome, e soma os turnos de cada um. O responsável recebe pedidos colados do WhatsApp, completa os que não foram entendidos, troca nomes, põe observação no dia ou avisa que não haverá escala, fecha o mês, ajusta turnos, vagas e dias, copia a semana ou o mês. Mostra o mês inteiro ou uma semana só, e baixa o período escolhido em Excel ou PDF.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -46,7 +46,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);margin:0;fle
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-esq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-dir" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V5a1 1 0 0 1 1-1h10v1"/></symbol><symbol id="i-planilha" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 10v10"/></symbol><symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol><symbol id="i-pessoa" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol><symbol id="i-pessoas" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 13.6a6.5 6.5 0 0 1 3.5 5.4"/></symbol><symbol id="i-agenda" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol><symbol id="i-marcar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-5"/></symbol><symbol id="i-caixa" viewBox="0 0 24 24"><path d="M4 13l2.5-8h11L20 13v6H4zM4 13h5l1 2.5h4l1-2.5h5"/></symbol><symbol id="i-recado" viewBox="0 0 24 24"><path d="M5 4h14v12H10l-5 4z"/><path d="M9 8.5h6M9 12h4"/></symbol><symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-esq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-dir" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V5a1 1 0 0 1 1-1h10v1"/></symbol><symbol id="i-planilha" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 10v10"/></symbol><symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol><symbol id="i-folha" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></symbol><symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol><symbol id="i-pessoa" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol><symbol id="i-pessoas" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 13.6a6.5 6.5 0 0 1 3.5 5.4"/></symbol><symbol id="i-agenda" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol><symbol id="i-marcar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-5"/></symbol><symbol id="i-caixa" viewBox="0 0 24 24"><path d="M4 13l2.5-8h11L20 13v6H4zM4 13h5l1 2.5h4l1-2.5h5"/></symbol><symbol id="i-recado" viewBox="0 0 24 24"><path d="M5 4h14v12H10l-5 4z"/><path d="M9 8.5h6M9 12h4"/></symbol><symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol></svg>
 <button class="pula" id="pula">Ir para a lista de dias</button>
 <style>
 .topo{background:var(--band);color:#fff;padding:12px 0 16px}
@@ -74,7 +74,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);margin:0;fle
   <div class="tit"><h1 id="titulo">Escala</h1><button id="conta" class="ci" hidden><svg class="ic" aria-hidden="true"><use href="#i-pessoa"/></svg><span>Fazer login</span></button></div>
   <div class="nav"><button id="ant" class="seta ci" aria-label="Mês anterior"><svg class="ic" aria-hidden="true"><use href="#i-esq"/></svg></button><h2 class="mes" id="mes"></h2><button id="prox" class="seta ci" aria-label="Próximo mês"><svg class="ic" aria-hidden="true"><use href="#i-dir"/></svg></button><button id="hoje">Hoje</button></div>
   <div id="placar"><div class="enche" id="enche" aria-hidden="true" hidden><i id="encheB"></i></div><p id="placarT">Carregando a escala…</p></div>
-  <div class="acts"><button id="copiar" class="ci" aria-label="Copiar escala"><svg class="ic" aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar</span></button><button id="baixar" class="ci" aria-label="Baixar planilha" hidden><svg class="ic" aria-hidden="true"><use href="#i-planilha"/></svg><span>Planilha</span></button><button id="abrirFerr" class="ci" hidden><svg class="ic" aria-hidden="true"><use href="#i-ajustes"/></svg><span>Ferramentas</span></button></div>
+  <div class="acts"><button id="copiar" class="ci" aria-label="Copiar escala"><svg class="ic" aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar</span></button><button id="baixar" class="ci" aria-label="Baixar escala" hidden><svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg><span>Baixar</span></button><button id="abrirFerr" class="ci" hidden><svg class="ic" aria-hidden="true"><use href="#i-ajustes"/></svg><span>Ferramentas</span></button></div>
 </div></header>
 
 <style>
@@ -142,7 +142,11 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);margin:0;fle
 .filtros i{font-style:normal;font-weight:400;font-variant-numeric:tabular-nums}
 .filtros i:not(:empty){margin-left:6px}
 @media (max-width:480px){.filtros{gap:8px}.filtros button{padding-inline:12px}}
-#busca{flex:1 1 190px;width:100%}
+#busca{flex:1 1 170px;width:100%}
+#semana{flex:1 1 200px;max-width:100%;font-weight:600}
+@media (max-width:480px){#semana{flex-basis:100%}}
+/* semana escolhida: uma linha azul embaixo dos dias dela */
+.cel.nasem{box-shadow:0 3px 0 var(--acc)}
 .dia{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);outline:none}
 .data .num{font-size:3.2rem;line-height:.9}
 .data p{font-weight:600;margin-top:4px}
@@ -211,7 +215,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);margin:0;fle
   <p class="dica">As vagas livres não aparecem aqui: o responsável confere e confirma. Para ver a escala, entre na sua conta do Claude e abra este link de novo.</p>
 </div>
 <main>
-  <div class="filtros" role="group" aria-label="Quais dias mostrar"><button data-f="todos" aria-pressed="true">Todos</button><button data-f="livres" aria-pressed="false">Com vaga<i data-n="livres"></i></button><button data-f="meus" aria-pressed="false">Meus dias<i data-n="meus"></i></button><input id="busca" type="search" maxlength="80" autocomplete="off" placeholder="Buscar nome…" aria-label="Buscar nome na escala"></div>
+  <div class="filtros" role="group" aria-label="Quais dias mostrar"><select id="semana" aria-label="Mês inteiro ou uma semana"></select><button data-f="todos" aria-pressed="true">Todos</button><button data-f="livres" aria-pressed="false">Com vaga<i data-n="livres"></i></button><button data-f="meus" aria-pressed="false">Meus dias<i data-n="meus"></i></button><input id="busca" type="search" maxlength="80" autocomplete="off" placeholder="Buscar nome…" aria-label="Buscar nome na escala"></div>
   <div class="sobre"><p id="infoTurno" class="dica" hidden></p><button id="passados" hidden></button></div>
   <div id="lista" tabindex="-1" style="outline:none"></div>
 </main>
@@ -290,6 +294,17 @@ dialog,#toast{transition:opacity .18s ease-out,translate .18s ease-out}
   <textarea id="copTexto" rows="8" readonly aria-label="Texto para copiar"></textarea>
   <p id="copMsg" role="status" hidden></p>
   <div class="fim"><button class="pri" id="copBt">Copiar</button><button data-fechar>Fechar</button></div>
+</div></dialog>
+
+<dialog id="dlgBaixar" aria-labelledby="baiT"><div class="form">
+  <h2 id="baiT">Baixar escala</h2>
+  <label class="campo">Período<select id="baiPeriodo"></select></label>
+  <div class="menu" id="baiOps">
+    <button id="baiPdf"><svg class="ic" aria-hidden="true"><use href="#i-folha"/></svg>PDF<span>Pronto para imprimir, pôr na parede ou mandar no WhatsApp.</span></button>
+    <button id="baiExcel"><svg class="ic" aria-hidden="true"><use href="#i-planilha"/></svg>Excel<span>Para editar, filtrar e somar os turnos de cada um.</span></button>
+  </div>
+  <p id="baiMsg" role="status" hidden></p><p id="baiErro" class="erro" role="alert"></p>
+  <div class="fim"><button data-fechar>Fechar</button></div>
 </div></dialog>
 
 <dialog id="dlgFerr" aria-labelledby="ferT"><div class="form">
@@ -380,6 +395,7 @@ let codigo="",codigoRuim=false,equipe=false,souDono=false,meuId="";      // link
 let fora=false,local=false,filtro="todos",diasFiltro=null,verPassados=false,irDepois=0,downloads=null;
 const pend=new Map(),nomesAntes=new Map();   // vagas sendo salvas (mês/vaga -> nome); nomes do mês anterior, para sugerir
 const marcas=new Set();                      // pedido: "AAAA-MM/DD_turno"; sem banco, o turno fica vazio
+let semanaSel=null;                          // semana mostrada: [primeiro dia, último dia]; null é o mês inteiro
 let varios=null;                             // marcando vários dias no calendário: {tid, dias:Set}
 let lancando=null;                           // vários dias sendo salvos: [quantos já foram, total]
 const hoje=new Date();
@@ -424,6 +440,23 @@ function diasDoMes(){
     if(na||cheias||obs||fechou)out.push({d,s,obs,fechou,turnos:na?turnos:turnos.filter(t=>t.ks.length),total:ks.length,cheias});
   }
   return out;
+}
+/* semanas de domingo a sábado, cortadas no começo e no fim do mês */
+function semanas(){
+  const n=new Date(ano,mes+1,0).getDate(),out=[];
+  for(let d=1,f;d<=n;d=f+1){f=Math.min(n,d+6-new Date(ano,mes,d).getDay());out.push([d,f])}
+  return out;
+}
+const noPeriodo=x=>!semanaSel||(x.d>=semanaSel[0]&&x.d<=semanaSel[1]);
+const nomeSemana=([de,ate])=>de===ate?"Dia "+diaMes(chaveMes(),de):"Semana de "+diaMes(chaveMes(),de)+" a "+diaMes(chaveMes(),ate);
+/* opções de período, para a tela, a cópia e os arquivos; semana sem nenhum dia de escala não entra */
+function periodos(dias=diasDoMes()){
+  const h=ehMesAtual()?hoje.getDate():0;
+  return[["1-"+new Date(ano,mes+1,0).getDate(),MESES[mes]+" inteiro"],...semanas().filter(([a,b])=>dias.some(x=>x.d>=a&&x.d<=b)).map(s=>[s.join("-"),nomeSemana(s)+(h>=s[0]&&h<=s[1]?" (atual)":"")])];
+}
+function porPeriodos(sel,ops){
+  const sig=JSON.stringify(ops);if(sel.dataset.sig===sig)return;
+  sel.dataset.sig=sig;sel.replaceChildren(...ops.map(([v,t])=>{const o=el("option",null,t);o.value=v;return o}));
 }
 const obsDe=d=>{const o=mesDoc.obs?.[p2(d)];return typeof o==="string"?o.trim().slice(0,80):""};
 const colunas=dias=>[...cfg.turnos,...removidos().filter(r=>dias.some(x=>x.turnos.some(t=>t.id===r.id)))];
@@ -500,8 +533,11 @@ function desenhar(){
   $("enche").hidden=!pronto;$("encheB").style.scale=(total?cheias/total:0)+" 1";
   if(pronto)$("placarT").replaceChildren(el("b",null,plural(abertas,"vaga livre","vagas livres")+(ehMesAtual()?" de hoje em diante":"")),el("span",null,cheias+" de "+total+" no mês"));
   else $("placarT").textContent=carga==="erro"?"A escala não carregou.":carga==="login"?"Esta escala é só para a equipe.":carga==="negado"?"Esta conta não tem acesso à escala.":"Carregando a escala…";
-  document.querySelector("[data-n=livres]").textContent=pronto?(mesDoc.fechado?0:dias.filter(x=>x.cheias<x.total&&!passou(x.d)).length):"";
-  document.querySelector("[data-n=meus]").textContent=pronto&&eu?minhas.length:"";
+  const ops=pronto?periodos(dias):[["",MESES[mes]+" inteiro"]];
+  if(semanaSel&&pronto&&!ops.some(o=>o[0]===semanaSel.join("-")))semanaSel=null;
+  porPeriodos($("semana"),ops);$("semana").value=semanaSel?semanaSel.join("-"):ops[0][0];$("semana").disabled=!pronto;
+  document.querySelector("[data-n=livres]").textContent=pronto?(mesDoc.fechado?0:dias.filter(noPeriodo).filter(x=>x.cheias<x.total&&!passou(x.d)).length):"";
+  document.querySelector("[data-n=meus]").textContent=pronto&&eu?minhas.filter(noPeriodo).length:"";
   desenharVoce(minhas);desenharCal(dias,new Set(minhas.map(x=>x.d)));desenharLista(dias);desenharPessoas(porPessoa(dias));desenharBarra();
 }
 /* quantos dias a pessoa do campo do nome já tem e qual é o próximo */
@@ -538,6 +574,7 @@ function desenharCal(dias,meus){
     else{b.disabled=true;   // sem login ou sem conexão a configuração não chega: vale o padrão, com folga no domingo
       if((pronto||carga)&&!cfg.dias.includes(s)){b.classList.add("fora");rot+=s===0?": folga":": fora da escala";if(s===0)b.append(el("small",null,"folga"))}}
     if(passou(d))b.classList.add("passou");
+    if(semanaSel&&!varios&&noPeriodo({d}))b.classList.add("nasem");
     if(ehMesAtual()&&d===hoje.getDate())b.classList.add("hoje");
     b.setAttribute("aria-label",rot);b.title=f;g.append(b);
   }
@@ -546,6 +583,7 @@ function desenharCal(dias,meus){
 function irPara(d){
   if(diasFiltro&&!diasFiltro.has(d))mostrarTodos();
   if(passou(d))verPassados=true;
+  if(!noPeriodo({d}))semanaSel=semanas().find(([a,b])=>d>=a&&d<=b);
   desenhar();
   const s=$("d"+d);if(!s)return;
   s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
@@ -579,14 +617,14 @@ function desenharLista(dias){
       :carga==="demora"?recado(L,"A escala ainda não carregou. Verifique a conexão.","Tentar de novo",conectar):esqueleto(L)}
   const antigos=new Map([...L.children].map(e=>[e.id,e])),eu=chave(nomeAtual()),b=chave($("busca").value),m=chaveMes(),fechado=!!mesDoc.fechado;
   const af=document.activeElement,foco=L.contains(af)&&af.dataset.k&&'[data-k="'+af.dataset.k+'"]',noX=foco&&af.classList.contains("x");
-  let ver=diasFiltro?dias.filter(x=>diasFiltro.has(x.d)):dias;
-  const velhos=ehMesAtual()?ver.filter(x=>passou(x.d)).length:0;
+  let ver=(diasFiltro?dias.filter(x=>diasFiltro.has(x.d)):dias).filter(noPeriodo);
+  const velhos=ehMesAtual()&&!semanaSel?ver.filter(x=>passou(x.d)).length:0;
   bp.hidden=!velhos;bp.textContent=verPassados?"Esconder dias que já passaram":"Mostrar "+plural(velhos,"dia que já passou","dias que já passaram");
   if(velhos&&!verPassados)ver=ver.filter(x=>!passou(x.d));
   if(!ver.length){
     if(!dias.length)return recado(L,"Nenhum dia da semana está marcado nesta escala."+(grava&&!equipe?" Abra Ferramentas, Configurar escala.":" Avise o responsável."));
-    const txt=b?"Ninguém com “"+$("busca").value.trim()+"” "+(filtro==="todos"?"na escala deste mês.":"nos dias deste filtro."):filtro==="livres"?"Não há vagas em aberto "+(ehMesAtual()?"de hoje em diante.":"neste mês."):filtro==="meus"?"“"+nomeAtual()+"” não está na escala deste mês.":"Os dias deste mês na escala já passaram.";
-    return recado(L,txt,diasFiltro?"Ver todos os dias":"",()=>{mostrarTodos();desenhar();document.querySelector("[data-f=todos]").focus()});
+    const txt=b?"Ninguém com “"+$("busca").value.trim()+"” "+(semanaSel?"nesta semana.":filtro==="todos"?"na escala deste mês.":"nos dias deste filtro."):filtro==="livres"?"Não há vagas em aberto "+(semanaSel?"nesta semana.":ehMesAtual()?"de hoje em diante.":"neste mês."):filtro==="meus"?"“"+nomeAtual()+"” não está na escala "+(semanaSel?"desta semana.":"deste mês."):"Os dias deste mês na escala já passaram.";
+    return recado(L,txt,diasFiltro?"Ver todos os dias":"",()=>{mostrarTodos();semanaSel=null;desenhar();document.querySelector("[data-f=todos]").focus()});
   }
   delete L.dataset.msg;
   const repete=$("repetir").checked,ini=new Date(ano,mes,1).getDay(),fimMes=new Date(ano,mes+1,0).getDate(),semana=d=>(d-1+ini)/7|0;
@@ -641,7 +679,7 @@ function desenharPessoas(pes){
   lista.replaceChildren(...pes.map(p=>{
     const li=el("li"),b=el("button","pess"),u=el("u");b.type="button";u.style.width=100*p.total/max+"%";
     b.append(el("b",null,p.nome),el("i",null,plural(p.total,"turno","turnos")),u);b.title="Dias "+[...p.dias].map(p2).join(", ");
-    b.onclick=()=>{filtro="todos";$("busca").value=p.nome;verPassados=true;calcularFiltro();desenhar();$("busca").scrollIntoView({block:"start"})};
+    b.onclick=()=>{filtro="todos";semanaSel=null;$("busca").value=p.nome;verPassados=true;calcularFiltro();desenhar();$("busca").scrollIntoView({block:"start"})};
     li.append(b);return li;
   }));
   if(foco>=0)lista.children[foco]?.firstChild.focus({preventScroll:true});
@@ -1363,7 +1401,7 @@ function chegou(){
   if(pronto){const m=chaveMes(),saiu=limparVarios();conferirMarcas();desenhar();if(saiu.length)toast("Saiu da seleção porque não está mais livre: "+saiu.sort((a,b)=>a-b).map(d=>diaMes(m,d)).join(", ")+".",{erro:true});if(irDepois){irDepois=0;irHoje()}}else desenhar();
 }
 function assinar(){
-  unsub.forEach(f=>f());unsub=[];regs={};mesDoc={};pronto=leuRegs=leuMes=false;diasFiltro=null;verPassados=false;varios=null;aviso("limite","");avisoBase();
+  unsub.forEach(f=>f());unsub=[];regs={};mesDoc={};pronto=leuRegs=leuMes=false;diasFiltro=null;verPassados=false;varios=null;semanaSel=null;aviso("limite","");avisoBase();
   if(!db){desenhar();return}
   const m=chaveMes();
   if(carga==="demora")carga="";
@@ -1576,22 +1614,30 @@ function montarCopia(){
 }
 $("copiar").onclick=()=>{
   if(!pronto)return toast("Aguarde a escala carregar.");
-  const n=new Date(ano,mes+1,0).getDate(),ops=[["1-"+n,MESES[mes]+" inteiro"]];
-  for(let d=1,f;d<=n;d=f+1){f=Math.min(n,d+6-new Date(ano,mes,d).getDay());ops.push([d+"-"+f,"Semana de "+diaMes(chaveMes(),d)+" a "+diaMes(chaveMes(),f)])}
-  $("copPeriodo").replaceChildren(...ops.map(([v,t])=>{const o=el("option",null,t);o.value=v;return o}));
+  porPeriodos($("copPeriodo"),periodos());$("copPeriodo").value=$("semana").value;
   montarCopia();$("dlgCopiar").showModal();
 };
 $("copOque").onchange=$("copPeriodo").onchange=$("copAbertas").onchange=montarCopia;
 $("copBt").onclick=async()=>{if(await copiarTexto($("copTexto"),$("copMsg"),"")){$("dlgCopiar").close();toast("Texto copiado. Cole no WhatsApp.")}};
 
-/* só entra na página quando alguém baixa a planilha; se travar ou falhar, dá para tentar de novo */
-const carregarExcel=()=>window.ExcelJS?Promise.resolve():new Promise((ok,ruim)=>{
-  const s=el("script"),falha=()=>{s.remove();ruim(new Error("exceljs"))},t=setTimeout(falha,20000);
-  s.src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js";s.onload=()=>{clearTimeout(t);ok()};s.onerror=()=>{clearTimeout(t);falha()};document.head.append(s)});
-function montarPlanilha(){
-  const wb=new ExcelJS.Workbook(),nomeMes=MESES[mes]+" "+ano,cor=c=>({type:"pattern",pattern:"solid",fgColor:{argb:c}});
+/* os programas do Excel e do PDF só entram na página quando alguém baixa; se travar ou falhar, dá para tentar de novo */
+const carregar=(tem,src,integrity)=>tem()?Promise.resolve():new Promise((ok,ruim)=>{
+  const s=el("script"),falha=()=>{s.remove();ruim(new Error("programa"))},t=setTimeout(falha,20000);
+  if(integrity){s.integrity=integrity;s.crossOrigin="anonymous"}
+  s.src=src;s.onload=()=>{clearTimeout(t);ok()};s.onerror=()=>{clearTimeout(t);falha()};document.head.append(s)});
+const carregarExcel=()=>carregar(()=>window.ExcelJS,"https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js");
+const carregarPdf=()=>carregar(()=>window.jspdf,"https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js","sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3");
+/* o que vai no arquivo: dias do período, com feriado, recado e "sem escala" juntos na observação */
+function dadosPeriodo([de,ate]){
+  const semana=!(de===1&&ate===new Date(ano,mes+1,0).getDate()),nome=semana?nomeSemana([de,ate])+" de "+ano:MESES[mes]+" "+ano;
+  const dias=diasDoMes().filter(x=>x.d>=de&&x.d<=ate).map(x=>({...x,obs:[feriado(ano,mes,x.d),x.fechou?"Sem escala":"",x.obs].filter(Boolean).join(". ")}));
+  return{semana,nome,dias,cols:colunas(dias),arquivo:(cfg.titulo+" "+nome.replace(/\//g,"-")).replace(/[\\/:*?"<>|]+/g," ").trim()};
+}
+const especial=(d,s)=>s===0||!!feriado(ano,mes,d);
+function montarPlanilha(periodo){
+  const wb=new ExcelJS.Workbook(),{nome:nomeMes,dias,cols,arquivo}=dadosPeriodo(periodo),cor=c=>({type:"pattern",pattern:"solid",fgColor:{argb:c}});
   const cab=r=>r.eachCell(c=>{c.font={bold:true,color:{argb:"FFFFFFFF"}};c.fill=cor("FF17408F");c.alignment={vertical:"middle"}});
-  const especial=(d,s)=>s===0||!!feriado(ano,mes,d),dias=diasDoMes().map(x=>({...x,obs:[feriado(ano,mes,x.d),x.fechou?"Sem escala":"",x.obs].filter(Boolean).join(". ")})),cols=colunas(dias),temObs=dias.some(x=>x.obs),data=d=>new Date(Date.UTC(ano,mes,d));
+  const temObs=dias.some(x=>x.obs),data=d=>new Date(Date.UTC(ano,mes,d));
   const nCol=2+cols.length+(temObs?1:0);
   // 1. quadro para imprimir e pôr na parede
   const q=wb.addWorksheet("Quadro",{views:[{state:"frozen",ySplit:2}],pageSetup:{paperSize:9,orientation:nCol>5?"landscape":"portrait",fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,printTitlesRow:"1:2",margins:{left:.4,right:.4,top:.4,bottom:.4,header:0,footer:0}}});
@@ -1621,21 +1667,79 @@ function montarPlanilha(){
   const pt=wb.addWorksheet("Totais",{views:[{state:"frozen",ySplit:1}],pageSetup:{paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0}});
   pt.columns=[{header:"Nome completo",width:38},...cols.map(t=>({header:t.nome,width:Math.max(12,t.nome.length+3)})),{header:"Total",width:9},{header:"Dias",width:50}];cab(pt.getRow(1));
   porPessoa(dias).forEach(p=>pt.addRow([p.nome,...cols.map(t=>p.turnos[t.id]||0),p.total,[...p.dias].map(p2).join(", ")]));
-  return{wb,arquivo:(cfg.titulo+" "+nomeMes).replace(/[\\/:*?"<>|]+/g," ").trim()+".xlsx"};
+  return{wb,arquivo:arquivo+".xlsx"};
 }
-$("baixar").onclick=async()=>{
+/* quadro em A4: uma linha por dia, com os nomes e um traço em cada vaga aberta */
+function montarPdf(periodo){
+  const {semana,nome,dias,cols,arquivo}=dadosPeriodo(periodo),deitado=cols.length>2,doc=new jspdf.jsPDF({unit:"mm",format:"a4",orientation:deitado?"l":"p"});
+  // a letra embutida do PDF só tem o alfabeto latino
+  const lat=t=>[...String(t).normalize("NFC").replace(/[łŁđĐıœŒ]/g,c=>({ł:"l",Ł:"L",đ:"d",Đ:"D",ı:"i",œ:"oe",Œ:"OE"})[c])].map(c=>/[ -~\u00a0-\u00ff–—‘’“”•…]/.test(c)?c:c.normalize("NFD").replace(/[^ -~]/g,"")).join("");
+  const W=deitado?297:210,H=deitado?210:297,M=12,util=W-2*M,tam=semana?12:10,linha=semana?7.5:5.4,colData=semana?34:28,larg=(util-colData)/Math.max(1,cols.length),porLinha=Math.max(1,Math.floor(larg/(semana?56:50))),wn=(larg-4)/porLinha;
+  const letra=(n,peso="normal",cor=[20,32,58])=>{doc.setFont("helvetica",peso);doc.setFontSize(n);doc.setTextColor(...cor)},MUT=[79,93,119],VERM=[184,36,28];
+  let y=0;
+  const topo=()=>{
+    doc.setFillColor(23,64,143);doc.rect(0,0,W,26,"F");
+    letra(18,"bold",[255,255,255]);doc.text(lat(nome),M,18);letra(11,"normal",[255,255,255]);doc.text(doc.splitTextToSize(lat(cfg.titulo),util)[0],M,9.5);y=32;
+  };
+  const cabecalho=()=>{
+    doc.setFillColor(217,230,251);doc.rect(M,y,util,8,"F");letra(10,"bold");doc.text("Dia",M+2,y+5.5);
+    cols.forEach((c,i)=>doc.text(doc.splitTextToSize(lat(c.nome),larg-4)[0],M+colData+i*larg+2,y+5.5));y+=8;
+  };
+  topo();cabecalho();
+  for(const {d,s,obs,turnos} of dias){
+    letra(tam);
+    // cada célula vira linhas de porLinha nomes; nome comprido quebra dentro da própria coluna
+    const celulas=cols.map(c=>{
+      const nomes=(turnos.find(t=>t.id===c.id)?.ks||[]).map(k=>regs[k]?doc.splitTextToSize(lat(regs[k].nome),wn-3):null),ls=[];
+      for(let i=0;i<nomes.length;i+=porLinha){const g=nomes.slice(i,i+porLinha);ls.push({g,h:Math.max(1,...g.map(n=>n?n.length:1))})}
+      return ls;
+    });
+    letra(semana?10:9);const nota=obs?doc.splitTextToSize(lat(obs),util-colData-4):[],hNota=nota.length?nota.length*4.4+1.5:0;
+    const h=Math.max(semana?17:11.5,...celulas.map(ls=>ls.reduce((t,l)=>t+l.h*linha,0)+hNota+4));
+    if(y+h>H-14){doc.addPage();topo();cabecalho()}
+    const cor=especial(d,s)?VERM:undefined;
+    letra(semana?22:15,"bold",cor);doc.text(p2(d),M+2,y+(semana?9.5:7));
+    letra(semana?10:9,"normal",cor||MUT);semana?doc.text(SEM[s],M+2,y+14.5):doc.text(SEM[s],M+10,y+6.8);
+    let y0=y+2;if(nota.length){letra(semana?10:9,"bold",cor||MUT);doc.text(nota,M+colData+2,y0+3.4);y0+=hNota}
+    celulas.forEach((ls,i)=>{let yy=y0;for(const l of ls){l.g.forEach((n,j)=>{
+      const x=M+colData+i*larg+2+j*wn,base=yy+linha*.72;
+      if(n){letra(tam);n.forEach((t,k)=>doc.text(t,x,base+k*linha))}else{doc.setDrawColor(150,162,185);doc.setLineWidth(.25);doc.line(x,base+.6,x+Math.min(wn-5,42),base+.6)}
+    });yy+=l.h*linha}});
+    y+=h;doc.setDrawColor(213,220,232);doc.setLineWidth(.25);doc.line(M,y,W-M,y);
+  }
+  const pes=porPessoa(dias);
+  if(pes.length){
+    const nc=deitado?4:3,w=util/nc,hl=5.2;
+    if(y+18>H-14){doc.addPage();topo()}
+    y+=9;letra(11,"bold");doc.text("Turnos por pessoa",M+2,y);y+=6;
+    for(let i=0;i<pes.length;i+=nc){
+      if(y>H-14){doc.addPage();topo();y+=4}
+      pes.slice(i,i+nc).forEach((p,j)=>{const x=M+2+j*w;letra(9.5,"bold");doc.text(String(p.total),x+5,y,{align:"right"});letra(9.5);doc.text(doc.splitTextToSize(lat(p.nome),w-10)[0],x+7,y)});y+=hl;
+    }
+  }
+  const n=doc.getNumberOfPages(),vagas=dias.reduce((t,x)=>t+x.total-x.cheias,0);
+  for(let i=1;i<=n;i++){doc.setPage(i);letra(8.5,"normal",MUT);doc.text("Gerado em "+hoje.toLocaleDateString("pt-BR")+". "+(vagas?plural(vagas,"vaga em aberto","vagas em aberto")+", com um traço no lugar do nome.":"Todas as vagas preenchidas."),M,H-7);doc.text("Página "+i+" de "+n,W-M,H-7,{align:"right"})}
+  doc.setProperties({title:cfg.titulo+" - "+nome});
+  return{dados:doc.output("arraybuffer"),arquivo:arquivo+".pdf"};
+}
+$("baixar").onclick=()=>{
   if(!pronto)return toast("Aguarde a escala carregar.");
-  const b=$("baixar");b.disabled=true;b.lastElementChild.textContent="Preparando…";
-  try{
-    await carregarExcel();
-    if(!pronto)throw 0;                 // trocou de mês enquanto o programa da planilha carregava
-    const{wb,arquivo}=montarPlanilha(),dados=await wb.xlsx.writeBuffer();
-    if(downloads)await downloads.save({filename:arquivo,data:dados});
-    else{const a=el("a");a.href=URL.createObjectURL(new Blob([dados]));a.download=arquivo;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
-    toast("Planilha baixada.");
-  }catch(e){e?.code==="declined"?toast("Download cancelado."):toast("Não foi possível baixar a planilha. Verifique a conexão e tente de novo.",{erro:true})}
-  b.disabled=false;b.lastElementChild.textContent="Planilha";
+  porPeriodos($("baiPeriodo"),periodos());$("baiPeriodo").value=$("semana").value;$("baiMsg").hidden=true;$("baiErro").textContent="";$("dlgBaixar").showModal();
 };
+async function baixar(pdf){
+  const ops=$("baiOps"),m=chaveMes(),periodo=$("baiPeriodo").value.split("-").map(Number);
+  ops.inert=$("baiPeriodo").disabled=true;$("baiErro").textContent="";$("baiMsg").hidden=false;$("baiMsg").textContent="Preparando o "+(pdf?"PDF":"Excel")+"…";
+  try{
+    await(pdf?carregarPdf():carregarExcel());
+    if(!pronto||m!==chaveMes())throw 0;      // o mês mudou enquanto o programa carregava
+    let r;if(pdf)r=montarPdf(periodo);else{const{wb,arquivo}=montarPlanilha(periodo);r={dados:await wb.xlsx.writeBuffer(),arquivo}}
+    if(downloads)await downloads.save({filename:r.arquivo,data:r.dados});
+    else{const a=el("a");a.href=URL.createObjectURL(new Blob([r.dados],{type:pdf?"application/pdf":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));a.download=r.arquivo;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+    $("dlgBaixar").close();toast((pdf?"PDF baixado: ":"Planilha baixada: ")+r.arquivo);
+  }catch(e){$("baiMsg").hidden=true;$("baiErro").textContent=e?.code==="declined"?"Download cancelado.":"Não foi possível baixar. Verifique a conexão e tente de novo."}
+  ops.inert=$("baiPeriodo").disabled=false;
+}
+$("baiPdf").onclick=()=>baixar(true);$("baiExcel").onclick=()=>baixar(false);
 
 /* ---------- navegação ---------- */
 const doEndereco=()=>{const m=/^#(20\d\d)-(0[1-9]|1[0-2])(?=&|$)/.exec(location.hash);return m&&[+m[1],+m[2]-1]};
@@ -1650,6 +1754,7 @@ addEventListener("hashchange",()=>{
   const h=doEndereco();if(h&&(h[0]!==ano||h[1]!==mes))abrirMes(...h)});
 $("nome").oninput=()=>{guardar.por("escala-nome",$("nome").value);erroNome("");limparVarios();if(filtro==="meus")calcularFiltro();desenhar()};
 $("repetir").onchange=()=>desenhar();
+$("semana").onchange=()=>{const v=$("semana").value;semanaSel=v===$("semana").options[0].value?null:v.split("-").map(Number);desenhar()};
 $("pula").onclick=()=>{$("lista").scrollIntoView({block:"start"});$("lista").focus({preventScroll:true})};
 $("busca").oninput=()=>{calcularFiltro();desenhar()};
 $("passados").onclick=()=>{verPassados=!verPassados;desenhar()};
@@ -1660,7 +1765,7 @@ document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{
 document.querySelectorAll("[data-fechar]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("close",()=>{if(d.contains($("toast")))document.body.append($("toast"))}));
 /* janelas sem nada para preencher fecham com um toque fora delas */
-for(const d of [$("dlgFerr"),$("dlgCopiar"),$("dlgPedido")])d.addEventListener("click",e=>{const r=d.getBoundingClientRect();if(e.target===d&&(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right))d.close()});
+for(const d of [$("dlgFerr"),$("dlgBaixar"),$("dlgCopiar"),$("dlgPedido")])d.addEventListener("click",e=>{const r=d.getBoundingClientRect();if(e.target===d&&(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right))d.close()});
 /* fechou a janela logo depois de aplicar: o Desfazer continua à mão */
 $("dlgRec").addEventListener("close",()=>{if(loteNovo&&ultimoLote)toast(plural(ultimoLote.length,"nome entrou","nomes entraram")+" pelos pedidos.",{desfazer:desfazerLote});loteNovo=false});
 /* quanto a barra do nome ocupa presa no alto */

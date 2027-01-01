@@ -8,7 +8,9 @@ Escala mensal de turnos em forma de calendário de parede. Cada pessoa escreve o
 - O responsável cola as mensagens do WhatsApp, confere e aplica os pedidos de uma vez, completando à mão o que não foi entendido
 - Observação no dia, dia sem escala, fechar e reabrir o mês
 - Começa com um turno "Dia todo" de 5 vagas por dia, de segunda a sábado (domingo é folga); turnos, vagas e dias da semana são configuráveis
-- Copia a semana ou o mês para o WhatsApp e baixa a planilha em Excel (quadro para imprimir, listas e totais)
+- Mostra o mês inteiro ou uma semana só
+- Copia a semana ou o mês para o WhatsApp
+- Baixa a semana ou o mês em PDF, pronto para imprimir, ou em Excel (quadro, listas e totais)
 
 ## Abrir online
 
