@@ -35,7 +35,11 @@ components:
   slot-free:      { background: transparent, color: acc, border: "1px dashed acc", rounded: md, minHeight: 46px }
   slot-taken:     { background: fill, color: ink, rounded: md, minHeight: 46px }
   slot-mine:      { background: acc, color: on, rounded: md, minHeight: 46px }
-  calendar-cell:  { background: "fill de baixo para cima, na proporção das vagas", border: "1px line", rounded: sm, minHeight: 52px }
+  slot-tick:      { height: 8px, rounded: xs, taken: "acc 42% + borda acc", mine: acc, free: "1px dashed mut" }
+  avatar:         { background: bg, color: ink, size: "28px (24px nas colunas)", rounded: full }
+  tabs:           { background: soft, rounded: md, padding: 4px, selected: "bg com borda line" }
+  calendar-cell:  { background: transparent, border: "1px line", rounded: sm, minHeight: "60px (132px com nomes)" }
+  day-panel:      { width: 420px, background: bg, altura: "toda, à direita; no celular, sobe de baixo" }
   dialog:         { background: bg, border: "1px line", rounded: lg, padding: 20px }
   toast:          { background: ink, color: bg, rounded: lg }
 ---
@@ -46,7 +50,7 @@ Siga este arquivo em qualquer tela nova ou mudança visual da Escala. Ele foi ex
 
 ## 1. Overview
 
-A Escala é uma folhinha de parede que se preenche. O mês aparece grande numa faixa azul, os dias ficam no papel branco e o azul claro sobe em cada dia conforme as vagas são ocupadas. Quem abre quer responder uma pergunta rápida: "em que dia eu trabalho?" ou "onde falta gente?". O visual existe para responder isso em poucos segundos, no celular.
+A Escala é uma folhinha de parede que se preenche. O mês aparece grande numa faixa azul, os dias ficam no papel branco e cada vaga é um tracinho, que fica azul quando alguém entra. Quem abre quer responder uma pergunta rápida: "em que dia eu trabalho?" ou "onde falta gente?". O visual existe para responder isso em poucos segundos, no celular.
 
 Três ideias mandam:
 
@@ -58,7 +62,7 @@ Três ideias mandam:
 
 ### Ação e presença
 - `acc`: botão principal, vaga livre, dia selecionado, nome da própria pessoa, foco do teclado.
-- `fill`: vaga com nome e a parte preenchida do dia no calendário.
+- `fill`: vaga com nome e o dia de hoje no calendário. O tracinho ocupado é `acc` a 42% sobre `bg`, com borda `acc`.
 - `band`: só a faixa do topo.
 
 ### Superfícies e texto
@@ -98,20 +102,21 @@ Cor nova só entra com os dois valores, claro e escuro, e com o contraste medido
 
 - Largura máxima de 1180 px, com 16 px de margem lateral.
 - Espaços: 4, 8, 12, 16, 24 e 36 px; dentro das janelas, 20 px.
-- **Celular:** uma coluna, nesta ordem: mês, nome, calendário, lista de dias.
-- **A partir de 900 px:** calendário fixo à esquerda (350 px) e lista à direita, com 36 px entre eles.
-- Cada dia da lista tem a data à esquerda e as vagas à direita, separado por uma linha fina.
+- Ordem da página: mês, nome, barra de visões e a visão escolhida. Uma visão por vez, na largura toda.
+- **Semana:** a partir de 1100 px, um dia por coluna; abaixo disso, um dia embaixo do outro, com a data em cima das vagas. A semana é cortada na virada do mês, e os dias do outro mês levam até ele.
+- **Mês:** a partir de 760 px, cada dia mostra até 3 nomes e os tracinhos; no celular, a contagem. Tocar abre o painel do dia.
+- **Lista:** o mês corrido, com filtros e busca. A data fica à esquerda e as vagas à direita, separadas por uma linha fina.
 - Com um turno só, o nome do turno aparece uma vez no alto da lista e as vagas ficam lado a lado quando cabem.
 
 ## 5. Elevation & Depth
 
 - A página é plana. Só o aviso flutuante tem sombra: `0 8px 24px #0004`.
 - Janelas se separam pelo fundo escurecido (`#0a122199`), não por sombra.
-- Ordem das camadas: barra do nome 2, barra de ação 4, aviso 5, atalho de teclado 6.
+- Ordem das camadas: barra do nome (só na Lista) 2, barra de ação 4, aviso 5, atalho de teclado 6.
 
 ## 6. Shapes
 
-- `xs` 4 px: barras de progresso. `sm` 6 px: dia do calendário, selo "Hoje", título da semana. `md` 8 px: botões, campos e vagas. `lg` 12 px: janelas e aviso. `sheet` 16 px: topo da janela no celular. `full`: selo de ✓.
+- `xs` 4 px: barras de progresso e tracinhos. `sm` 6 px: dia do calendário, selo "Hoje", título da semana. `md` 8 px: botões, campos e vagas. `lg` 12 px: janelas e aviso. `sheet` 16 px: topo da janela no celular. `full`: selo de ✓.
 - Borda tracejada quer dizer **vaga livre**. Não use tracejado para outra coisa.
 - Ícones: traço de 2 px, cantos redondos, 20 px, na cor do texto, do conjunto `#i-…` do próprio arquivo. Nunca emoji.
 
@@ -119,7 +124,10 @@ Cor nova só entra com os dois valores, claro e escuro, e com o contraste medido
 
 - **Botões:** um principal (`button-primary`) por tela ou janela; os outros são `button`. Ícone só com texto ao lado. Exceções: ‹ › do mês, × da vaga e sol ou lua do modo de cor, que têm nome para leitor de tela.
 - **Vaga:** três estados que não se confundem: livre (tracejada, "+ Entrar"), ocupada (`fill`) e sua (`acc`).
-- **Dia do calendário:** número, contagem "1/2" e o azul subindo. Seu dia ganha borda e selo ✓. Hoje ganha contorno. Dia que passou usa `soft`. A semana escolhida ganha uma linha `acc` embaixo dos dias.
+- **Tracinhos:** um por vaga, na ordem das vagas: ocupada, sua (forte) ou livre (tracejada). São enfeite para leitor de tela: a contagem vem sempre escrita ao lado.
+- **Visões:** Semana, Mês e Lista ficam no mesmo lugar, e a escolha fica guardada no aparelho.
+- **Dia do calendário:** número e nomes com tracinhos, ou contagem "1/2" no celular. Seu dia ganha borda e selo ✓. Hoje ganha fundo `fill`. Dia que passou usa `mut`.
+- **Painel do dia:** só as vagas daquele dia. Continua aberto depois de entrar ou sair.
 - **Barra de ação:** presa embaixo, só enquanto há algo marcado. Mostra a quantidade no botão: "Entrar em 3 dias".
 - **Campos:** rótulo sempre visível; erro logo abaixo, dizendo o que fazer.
 - **Janelas:** centralizadas no PC, presas embaixo no celular. Sempre com botão Fechar ou Cancelar.
@@ -147,9 +155,10 @@ Cor nova só entra com os dois valores, claro e escuro, e com o contraste medido
 |---|---|
 | até 480 px | data menor na lista, botões do topo mais justos |
 | até 600 px | janelas sobem de baixo, na largura toda |
-| até 759 px | ao rolar, só o campo do nome fica preso no alto |
-| 760 px ou mais | nome e "Repetir" na mesma linha, ações à direita do topo |
-| 900 px ou mais | duas colunas, com o calendário fixo |
+| até 759 px | na Lista, o campo do nome fica preso no alto; na Semana, dia que já passou nesta semana mostra só o resumo |
+| 760 px ou mais | nome e "Repetir" na mesma linha, ações à direita do topo, nomes dentro do calendário |
+| 1000 px ou mais | "Próximo dia" ao lado do nome |
+| 1100 px ou mais | semana em colunas |
 | altura até 480 px | nada fica preso no alto (celular deitado) |
 
 - Alvo de toque: 44 px de altura. No calendário, a célula pode ter menos de 44 px de largura em telas de 320 px.
