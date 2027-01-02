@@ -136,7 +136,7 @@ Cor nova só entra com os dois valores, claro e escuro, e com o contraste medido
 
 **Nunca**
 - Não use `acc` para enfeitar: se é azul forte, é ação ou é você.
-- Não use vermelho em botão comum nem em destaque.
+- Não use vermelho em botão comum nem em destaque. A única exceção é confirmar que vários nomes vão sair (`button.perigo`).
 - Não esconda uma ação atrás de gesto ou de passar o mouse.
 - Não escreva cor solta no CSS dos componentes: use a variável.
 - Não use transparência para apagar dia que a pessoa ainda precisa ler.
